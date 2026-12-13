@@ -1,0 +1,91 @@
+# One command to run CLARA: `docker compose up`.
+#
+# The API and the frontend are separate images; nginx proxies /api to the API
+# so the browser only ever talks to one origin and CORS never comes up in a
+# deployment. Postgres is the default store — SQLite is fine for a single
+# developer but not for three people sharing an environment.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: clara
+      POSTGRES_PASSWORD: clara
+      POSTGRES_DB: clara
+    volumes:
+      - clara-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clara"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    environment:
+      CLARA_DATABASE_URL: postgresql+psycopg2://clara:clara@db:5432/clara
+      CLARA_SECRET_KEY: ${CLARA_SECRET_KEY:-clara-dev-secret-change-me}
+      CLARA_SEED_PATH: /seed/demo-tenant.json
+      CLARA_CORS_ORIGINS: ${CLARA_CORS_ORIGINS:-http://localhost:5173,http://localhost:8080}
+      # Live AWS scanning is off unless a role is configured on a connection.
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      # Live Azure scanning is off unless all four of these are set — see
+      # AZURE_MODE in app/core/config.py. Unlike AWS there's no credentials
+      # file to mount; the service principal secret has to come through as an
+      # actual environment variable, so these need listing here explicitly —
+      # compose does not forward everything in .env automatically.
+      AZURE_SUBSCRIPTION_ID: ${AZURE_SUBSCRIPTION_ID:-}
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+      # Live GCP scanning is off unless this names a credentials file inside
+      # the container — put the file in ./secrets/ (gitignored) and set
+      # GOOGLE_APPLICATION_CREDENTIALS=/secrets/<file>.json in .env. See
+      # docs/gcp-setup.md. Empty means GCP stays demo-only.
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+      # The phrasing layer is off by default. Set these in a .env file beside
+      # this one and compose passes them through — without this the key sits on
+      # the host and the container never sees it, which looks like the layer
+      # silently not working.
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Backup keys, comma-separated, used in order when the one before runs
+      # out of quota or is refused. See app/gemini_keys.py.
+      GEMINI_API_KEYS: ${GEMINI_API_KEYS:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-5}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-8}
+    volumes:
+      # Shared team state, mounted so editing it doesn't mean rebuilding.
+      - ./seed:/seed:ro
+      # Your AWS credentials, read-only, so a live connection can assume its
+      # role from inside the container.
+      #
+      # Without this the API runs in an empty credential environment and every
+      # live scan fails with "Could not open an AWS session" — while the exact
+      # same connection works when the backend is run directly, because then it
+      # picks up ~/.aws itself. That difference is invisible from the screen and
+      # is the most confusing way this can break.
+      #
+      # Read-only, and nothing is copied into the image. On Windows Docker
+      # Desktop this path resolves to C:\Users\<you>\.aws.
+      - ${HOME:-${USERPROFILE}}/.aws:/root/.aws:ro
+      # GCP credentials, read-only, for the same reason. Only the file named by
+      # GOOGLE_APPLICATION_CREDENTIALS is ever read; an empty folder is fine.
+      - ./secrets:/secrets:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  clara-db:

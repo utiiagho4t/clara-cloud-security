@@ -1,0 +1,21 @@
+# The narrow write role CLARA's two live GCP fixes need: closing a public
+# bucket and disabling a world-open firewall rule, and undoing either. Grant it
+# only if you want CLARA to apply fixes; scanning never needs it.
+#
+#   gcloud iam roles create claraRemediate --project=PROJECT_ID \
+#     --file=deploy/gcp/clara-remediate-role.yaml
+#
+title: CLARA Remediate
+description: Lets CLARA make a public bucket private and disable an open firewall rule, after a human approves.
+stage: GA
+includedPermissions:
+  # Public bucket: read the before-state, drop allUsers, enforce prevention.
+  - storage.buckets.get
+  - storage.buckets.getIamPolicy
+  - storage.buckets.setIamPolicy
+  - storage.buckets.update
+  # Open firewall rule: read it, toggle `disabled`, wait for the operation.
+  - compute.firewalls.get
+  - compute.firewalls.update
+  - compute.networks.updatePolicy
+  - compute.globalOperations.get

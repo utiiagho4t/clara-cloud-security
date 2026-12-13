@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/*
+  CLARA design tokens — Raycast's DESIGN.md, replicated.
+
+  One continuous dark mode, built like a command-console cockpit rather than
+  an inverted light theme. The rules that carry it:
+
+  **Near-black, not black.** The base sits at #07080a. Pure black against
+  near-white text causes halation — the text appears to glow and bleed — and
+  is why a black dashboard is tiring after twenty minutes.
+
+  **Elevation is lightness, not shadow.** Four flat steps: canvas → surface →
+  elevated → card. A drop shadow is the worst depth cue on a dark ground
+  because there is nothing darker to cast onto. Borders (a single flat
+  hairline hex, not a translucent white) divide regions; they don't box in
+  every card.
+
+  **One chromatic chrome colour: white.** The white CTA pill is the only
+  coloured thing interface chrome is allowed to do. There is no secondary
+  action colour — hierarchy comes from treatment (fill vs outline vs ghost),
+  never from a second hue.
+
+  **Saturated colour is reserved for data, not decoration.** The severity ramp
+  (critical/high/medium/low) and category chart colours are CLARA's
+  illustration/data-viz layer in Raycast's own terms — they may appear on
+  badges, chart marks, meter arcs and the logo, and nowhere else: never a
+  button, a nav highlight, or a page/card background.
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* Elevation ladder — Raycast's four flat surface steps. */
+  --c-page:            #07080a;
+  --c-surface:         #0d0d0d;
+  --c-surface-raised:  #101111;
+  --c-overlay:         #121212;
+
+  /* Structure. A flat hairline hex, not a translucent white — reads as
+     machined rather than a CSS default. */
+  --c-hairline:        #242728;
+  --c-baseline:        #33383a;
+  --c-grid:            rgba(255, 255, 255, 0.05);
+
+  /* Text never reaches pure white — at 100% it shimmers against near-black. */
+  --c-ink:             rgba(255, 255, 255, 0.92);
+  --c-ink-secondary:   rgba(255, 255, 255, 0.63);
+  --c-ink-muted:       rgba(255, 255, 255, 0.44);
+
+  /* The single chromatic chrome colour: white. Repointed, not renamed, so
+     every existing brand-coloured utility class becomes correct for free. */
+  --c-brand-100:       rgba(255, 255, 255, 0.08);
+  --c-brand-300:       #d4d4d4;
+  --c-brand-500:       #ffffff;
+  --c-brand-600:       #e4e4e4;
+  --c-brand-700:       #c9c9c9;
+
+  /* Severity — built from Raycast's own four illustration accents
+     (yellow/red/green/blue), not an unrelated ramp. Data, not chrome. */
+  --c-sev-low:         #5aa8e0;
+  --c-sev-medium:      #e0b23f;
+  --c-sev-high:        #f2793f;
+  --c-sev-critical:    #ec5757;
+  --c-sev-low-ink:     #7fbdec;
+  --c-sev-medium-ink:  #eec46e;
+  --c-sev-high-ink:    #f5966b;
+  --c-sev-critical-ink:#f18787;
+
+  --c-good:            #59d499;
+  --c-warning:         #e0b23f;
+  --c-serious:         #f2793f;
+  --c-critical:        #ec5757;
+
+  --c-cat-1:           #ec5757;
+  --c-cat-2:           #5aa8e0;
+  --c-cat-3:           #59d499;
+  --c-cat-4:           #e0b23f;
+  --c-cat-5:           #f2793f;
+  --c-cat-6:           #7fbdec;
+  --c-cat-7:           #8fe0b8;
+  --c-cat-8:           #eec46e;
+
+  /* One diagonal hero band, Raycast's own hex pair — appears once per page,
+     only in the marketing hero, never repeated as ambient decoration. */
+  --c-hero-gradient:   linear-gradient(135deg, #ff5757 0%, #a1131a 100%);
+
+  /* The sidebar is one step below the workspace, not a different world. */
+  --c-nav-bg:          #050506;
+  --c-nav-bg-raised:   #121212;
+  --c-nav-border:      #242728;
+  --c-nav-ink:         rgba(255, 255, 255, 0.92);
+  --c-nav-ink-muted:   rgba(255, 255, 255, 0.44);
+
+  /* Reserved for things that genuinely float above page flow — a popover,
+     the chat panel. Never used for card/surface elevation. */
+  --shadow-float: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Raycast's radius steps: keycaps → buttons → feature cards → hero panels. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 16px;
+
+  --color-surface: var(--c-surface);
+  --color-page: var(--c-page);
+  --color-surface-raised: var(--c-surface-raised);
+  --color-overlay: var(--c-overlay);
+
+  --color-ink: var(--c-ink);
+  --color-ink-secondary: var(--c-ink-secondary);
+  --color-ink-muted: var(--c-ink-muted);
+
+  --color-hairline: var(--c-hairline);
+  --color-baseline: var(--c-baseline);
+  --color-grid: var(--c-grid);
+
+  --color-brand-100: var(--c-brand-100);
+  --color-brand-300: var(--c-brand-300);
+  --color-brand-500: var(--c-brand-500);
+  --color-brand-600: var(--c-brand-600);
+  --color-brand-700: var(--c-brand-700);
+
+  --color-cat-1: var(--c-cat-1);
+  --color-cat-2: var(--c-cat-2);
+  --color-cat-3: var(--c-cat-3);
+  --color-cat-4: var(--c-cat-4);
+  --color-cat-5: var(--c-cat-5);
+  --color-cat-6: var(--c-cat-6);
+  --color-cat-7: var(--c-cat-7);
+  --color-cat-8: var(--c-cat-8);
+
+  --color-good: var(--c-good);
+  --color-warning: var(--c-warning);
+  --color-serious: var(--c-serious);
+  --color-critical: var(--c-critical);
+
+  --color-sev-low: var(--c-sev-low);
+  --color-sev-medium: var(--c-sev-medium);
+  --color-sev-high: var(--c-sev-high);
+  --color-sev-critical: var(--c-sev-critical);
+  --color-sev-low-ink: var(--c-sev-low-ink);
+  --color-sev-medium-ink: var(--c-sev-medium-ink);
+  --color-sev-high-ink: var(--c-sev-high-ink);
+  --color-sev-critical-ink: var(--c-sev-critical-ink);
+
+  --color-nav-bg: var(--c-nav-bg);
+  --color-nav-bg-raised: var(--c-nav-bg-raised);
+  --color-nav-border: var(--c-nav-border);
+  --color-nav-ink: var(--c-nav-ink);
+  --color-nav-ink-muted: var(--c-nav-ink-muted);
+
+  --animate-aurora: aurora 22s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-ember: ember 6s ease-in-out infinite;
+  --animate-sheen: sheen 2.4s ease-in-out infinite;
+}
+
+@keyframes aurora {
+  0%, 100% { transform: translate(0%, 0%) rotate(0deg) scale(1); }
+  33% { transform: translate(4%, -6%) rotate(8deg) scale(1.08); }
+  66% { transform: translate(-5%, 4%) rotate(-6deg) scale(0.96); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes ember {
+  0%, 100% { opacity: .5; transform: translate(-50%, 0) scale(1); }
+  50% { opacity: .78; transform: translate(-50%, 10px) scale(1.04); }
+}
+
+/* A slow light pass across a surface — used once, on the scanning bar. */
+@keyframes sheen {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(320%); }
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+html { background: var(--c-page); }
+
+body {
+  background: var(--c-page);
+  color: var(--c-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  /* ss03 swaps in Inter's single-story "g" — Raycast's signature typographic
+     detail. calt/kern/liga are the usual shaping features. */
+  font-feature-settings: "calt" 1, "kern" 1, "liga" 1, "ss03" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display type is set tight — at 28px and up, default tracking reads loose.
+   ss03 is an Inter-only glyph feature, so display (Archivo) and mono
+   (JetBrains Mono) opt back out of it. */
+.font-display, .font-mono {
+  font-feature-settings: "calt" 1, "kern" 1, "liga" 1;
+}
+.font-display { letter-spacing: -0.021em; }
+
+/*
+  Elevation, as a class rather than a colour a component picks.
+
+  `surface-1` is a panel on the page; `surface-2` is something raised above a
+  panel. Hovering a card moves it one step up the ladder, which is a depth cue
+  that works on a dark ground where a shadow does not.
+*/
+.surface-1 { background: var(--c-surface); }
+.surface-2 { background: var(--c-surface-raised); }
+.surface-3 { background: var(--c-overlay); }
+.lift { transition: background-color .18s cubic-bezier(.16,1,.3,1), transform .18s cubic-bezier(.16,1,.3,1); }
+.lift:hover { background: var(--c-overlay); }
+
+/* Things that genuinely float above page flow: the chat panel, a popover.
+   The one narrow exception to "no drop shadows" — a panel detaching from the
+   page is a different case from card elevation, which never gets one. */
+.float { box-shadow: var(--shadow-float); }
+
+.flame-text {
+  background: linear-gradient(96deg, var(--c-sev-low) 0%, var(--c-sev-high) 48%, var(--c-sev-critical) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.flame-rule {
+  background: linear-gradient(90deg, var(--c-sev-low), var(--c-sev-high) 45%, var(--c-sev-critical) 78%, transparent);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-baseline); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-ink-muted); background-clip: content-box; }
+
+/* Selection and focus stay neutral — white is spent on the CTA, not chrome. */
+::selection { background: var(--c-baseline); color: var(--c-ink); }
+
+*:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

@@ -1,0 +1,16 @@
+# CLARA's read-only scanning role for a GCP project. Every permission is a
+# list or a get — the GCP counterpart of deploy/iam/clara-scan-policy.json.
+#
+#   gcloud iam roles create claraScan --project=PROJECT_ID \
+#     --file=deploy/gcp/clara-scan-role.yaml
+#
+title: CLARA Scan
+description: Read-only access CLARA needs to scan buckets, firewall rules, Cloud SQL and project IAM.
+stage: GA
+includedPermissions:
+  - storage.buckets.list
+  - storage.buckets.get
+  - storage.buckets.getIamPolicy
+  - compute.firewalls.list
+  - cloudsql.instances.list
+  - resourcemanager.projects.getIamPolicy

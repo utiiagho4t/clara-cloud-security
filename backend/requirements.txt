@@ -1,0 +1,33 @@
+# Web
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+
+# Data
+sqlalchemy==2.0.35
+pydantic[email]==2.9.2
+psycopg2-binary==2.9.9
+
+# Auth. bcrypt is used directly rather than through passlib: passlib probes the
+# bcrypt backend at import time and newer releases raise during that probe, which
+# took the whole app down once. One dependency doing one thing.
+bcrypt==4.2.0
+python-jose[cryptography]==3.3.0
+
+# Cloud
+boto3==1.35.36
+azure-identity==1.19.0
+azure-mgmt-storage==21.2.1
+azure-mgmt-network==27.0.0
+azure-storage-blob==12.23.1
+# Only scripts/lab.py needs this one, to create the throwaway resource group.
+azure-mgmt-resource==23.1.1
+# GCP: one discovery-based client for Storage, Compute, Cloud SQL and Resource
+# Manager, plus google-auth for application-default credentials.
+google-api-python-client==2.149.0
+google-auth==2.35.0
+
+# LLM phrasing layer — optional, off unless LLM_PROVIDER is set
+anthropic==0.34.2
+
+python-dotenv==1.0.1

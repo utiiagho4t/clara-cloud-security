@@ -1,0 +1,58 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloseBucketExposure",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutBucketPublicAccessBlock",
+        "s3:GetBucketPublicAccessBlock"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloseOpenIngress",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupIngress"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EnableBucketEncryption",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutEncryptionConfiguration",
+        "s3:GetEncryptionConfiguration",
+        "s3:PutBucketEncryption",
+        "s3:GetBucketEncryption",
+        "s3:DeleteBucketEncryption"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NarrowWildcardGrants",
+      "Effect": "Allow",
+      "Action": [
+        "iam:DetachUserPolicy",
+        "iam:AttachUserPolicy",
+        "iam:DetachRolePolicy",
+        "iam:AttachRolePolicy",
+        "iam:DeleteUserPolicy",
+        "iam:PutUserPolicy",
+        "iam:DeleteRolePolicy",
+        "iam:PutRolePolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DisableStaleAccessKeys",
+      "Effect": "Allow",
+      "Action": [
+        "iam:UpdateAccessKey"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

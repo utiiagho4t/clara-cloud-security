@@ -1,0 +1,586 @@
+<title>CLARA Blueprint</title>
+<style>
+  :root {
+    --surface: #fcfcfb;
+    --page: #f9f9f7;
+    --surface-raised: #ffffff;
+    --ink: #0b0b0b;
+    --ink-secondary: #52514e;
+    --ink-muted: #898781;
+    --hairline: #e1e0d9;
+    --baseline: #c3c2b7;
+    --brand: #2a78d6;
+    --brand-ink: #184f95;
+    --brand-tint: #eaf2fc;
+    --nav-bg: #0b0f1a;
+    --nav-ink: #e7e9ee;
+    --nav-ink-muted: #8892a6;
+    --good: #0ca30c;
+    --warning: #b8790a;
+    --serious: #c8592f;
+    --critical: #b23030;
+    --critical-tint: #fbeaea;
+    --good-tint: #e9f7e9;
+    --warning-tint: #fdf3e3;
+    --serious-tint: #fbece5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: #101319;
+      --page: #0a0c10;
+      --surface-raised: #161a22;
+      --ink: #f1f1ef;
+      --ink-secondary: #b7b6b0;
+      --ink-muted: #82817c;
+      --hairline: #262a33;
+      --baseline: #33373f;
+      --brand: #5b9ce6;
+      --brand-ink: #a9cdf3;
+      --brand-tint: #16223a;
+      --nav-bg: #05070c;
+      --nav-ink: #e7e9ee;
+      --nav-ink-muted: #6f7890;
+      --good: #3fc23f;
+      --warning: #e6ab3d;
+      --serious: #e88a63;
+      --critical: #e2685f;
+      --critical-tint: #2c1616;
+      --good-tint: #10240f;
+      --warning-tint: #2a2011;
+      --serious-tint: #2a1b12;
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface: #101319;
+    --page: #0a0c10;
+    --surface-raised: #161a22;
+    --ink: #f1f1ef;
+    --ink-secondary: #b7b6b0;
+    --ink-muted: #82817c;
+    --hairline: #262a33;
+    --baseline: #33373f;
+    --brand: #5b9ce6;
+    --brand-ink: #a9cdf3;
+    --brand-tint: #16223a;
+    --nav-bg: #05070c;
+    --nav-ink: #e7e9ee;
+    --nav-ink-muted: #6f7890;
+    --good: #3fc23f;
+    --warning: #e6ab3d;
+    --serious: #e88a63;
+    --critical: #e2685f;
+    --critical-tint: #2c1616;
+    --good-tint: #10240f;
+    --warning-tint: #2a2011;
+    --serious-tint: #2a1b12;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  .display { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, "SF Mono", monospace; }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px 96px; }
+
+  /* Header */
+  header.hero {
+    background: var(--nav-bg);
+    color: var(--nav-ink);
+    padding: 56px 28px 44px;
+  }
+  header.hero .inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--nav-ink-muted); font-weight: 600;
+  }
+  header.hero h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 600; letter-spacing: -0.02em; margin-top: 10px;
+  }
+  header.hero .tagline {
+    color: var(--nav-ink-muted); font-size: 1.02rem; margin-top: 12px; max-width: 640px;
+  }
+  .status-row { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgba(231,233,238,0.16); border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; color: var(--nav-ink-muted);
+  }
+  .status-chip b { color: var(--nav-ink); font-weight: 600; }
+  .status-chip .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--good); }
+
+  /* Sections */
+  section { padding: 56px 0; border-bottom: 1px solid var(--hairline); }
+  section:last-child { border-bottom: none; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  .section-num { font-size: 12px; color: var(--ink-muted); font-weight: 600; letter-spacing: 0.06em; }
+  h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 4px; }
+  .lede { color: var(--ink-secondary); font-size: 0.98rem; max-width: 62ch; }
+
+  figure { margin: 28px 0 0; }
+  figure svg { max-width: 100%; height: auto; display: block; }
+  figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-muted); max-width: 62ch; }
+
+  .diagram-frame {
+    border: 1px solid var(--hairline);
+    background: var(--surface-raised);
+    border-radius: 14px;
+    padding: 28px;
+  }
+
+  /* Journey */
+  .journey-note { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 24px; }
+  .journey-note .card {
+    border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 16px; background: var(--surface-raised);
+  }
+  .journey-note .card .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); font-weight: 600; }
+  .journey-note .card .v { font-size: 13.5px; color: var(--ink-secondary); margin-top: 6px; }
+
+  /* IA */
+  .ia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 8px; }
+  .ia-col { border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; background: var(--surface-raised); }
+  .ia-col .head { padding: 12px 16px; border-bottom: 1px solid var(--hairline); background: var(--page); }
+  .ia-col .head .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 700; }
+  .ia-col .head .title { font-size: 14px; font-weight: 600; margin-top: 3px; }
+  .ia-col ul { list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .ia-col li {
+    font-size: 13px; color: var(--ink-secondary); padding: 8px 10px; border-radius: 7px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ia-col li .swatch { width: 6px; height: 6px; border-radius: 999px; background: var(--brand); flex-shrink: 0; }
+  .ia-col.copilot { border-color: var(--brand); }
+  .ia-col.copilot .head { background: var(--brand-tint); }
+  .ia-col.copilot .head .title { color: var(--brand-ink); }
+  .ia-col.copilot li .swatch { background: var(--brand-ink); }
+
+  /* Phase roadmap */
+  .phase-list { display: flex; flex-direction: column; margin-top: 8px; }
+  .phase {
+    display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: start;
+    padding: 18px 0; border-bottom: 1px solid var(--hairline);
+  }
+  .phase:last-child { border-bottom: none; }
+  .phase .n {
+    font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 15px;
+    color: var(--ink-muted); font-variant-numeric: tabular-nums; padding-top: 2px;
+  }
+  .phase.done .n { color: var(--good); }
+  .phase .body .t { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .phase .body .d { font-size: 13px; color: var(--ink-secondary); margin-top: 4px; max-width: 56ch; }
+  .phase .track { font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .pill {
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; align-self: start;
+  }
+  .pill.done { background: var(--good-tint); color: var(--good); }
+  .pill.next { background: var(--brand-tint); color: var(--brand-ink); }
+  .pill.todo { background: var(--page); color: var(--ink-muted); border: 1px solid var(--hairline); }
+
+  /* Tokens */
+  .tok-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; margin-top: 8px; }
+  .tok-block .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); font-weight: 700; margin-bottom: 10px; }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch-chip {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 10.5px; color: var(--ink-muted);
+  }
+  .swatch-chip .sq { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--hairline); }
+  .type-sample .disp { font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; font-weight: 600; }
+  .type-sample .body-s { font-size: 0.95rem; color: var(--ink-secondary); margin-top: 6px; }
+  .type-sample .mono-s { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-secondary); margin-top: 6px; }
+
+  footer.foot {
+    max-width: 980px; margin: 0 auto; padding: 32px 28px 60px; color: var(--ink-muted); font-size: 12.5px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .phase { grid-template-columns: 32px 1fr; }
+    .phase .pill { grid-column: 2; margin-top: 4px; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Product blueprint</div>
+    <h1 class="display">CLARA — Cloud Language-driven Automated Reasoning Agent</h1>
+    <p class="tagline">An AI security copilot for multi-cloud environments. This is the working blueprint: the user journey, the information architecture it drives, the system underneath it, and the build sequence — the single source of truth before another line of UI gets built.</p>
+    <div class="status-row">
+      <span class="status-chip"><span class="dot"></span> Replanning in progress</span>
+      <span class="status-chip">Backend: <b>built, parked</b></span>
+      <span class="status-chip">Frontend: <b>being redesigned around this journey</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="thesis">
+    <div class="section-head">
+      <div>
+        <div class="section-num">01 — Thesis</div>
+        <h2>One question, answered fast</h2>
+      </div>
+    </div>
+    <p class="lede">CLARA exists to answer one question for a security analyst: <em>is anything on fire right now, and what do I do about it.</em> Every screen either answers that question, explains it, or lets the analyst act on the answer. Anything that doesn't serve that gets cut or demoted to a secondary surface.</p>
+    <div class="journey-note">
+      <div class="card"><div class="k">Who</div><div class="v">A security analyst monitoring AWS + Azure, or a founder demoing the product</div></div>
+      <div class="card"><div class="k">Job to be done</div><div class="v">Detect risk, understand it in plain language, decide, act — with a human always approving the action</div></div>
+      <div class="card"><div class="k">What makes it a copilot</div><div class="v">Natural-language chat sits at the center of the flow, not buried as one nav item among many</div></div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="section-head">
+      <div>
+        <div class="section-num">02 — User journey</div>
+        <h2>From sign-in to a fixed finding</h2>
+      </div>
+    </div>
+    <p class="lede">The previous build skipped straight from login to a pre-populated dashboard — no cloud account was ever "connected," so the data felt fabricated rather than discovered. This is the corrected sequence, including the branch for a first-time account with nothing connected yet.</p>
+
+    <div class="diagram-frame">
+      <figure>
+        <svg viewBox="0 0 920 300" role="img" aria-label="Flow diagram: Sign in leads to a branch — no cloud account connected goes to Connect accounts, which leads to Scanning, then both paths join at Command Center. From Command Center the flow continues to Investigate, then Act, then Prove, with Ask CLARA available as a parallel path from Command Center directly into Investigate and Act.">
+          <defs>
+            <marker id="bp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="Inter, sans-serif" font-size="12.5" fill="currentColor">
+
+            <!-- Sign in -->
+            <rect x="10" y="118" width="110" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="65" y="146" text-anchor="middle" font-weight="600">Sign in</text>
+
+            <!-- branch lines -->
+            <line x1="120" y1="141" x2="150" y2="60" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="120" y1="141" x2="150" y2="220" stroke="currentColor" stroke-width="1.2"/>
+
+            <text x="128" y="90" font-size="10.5" fill="currentColor" opacity="0.65">first run</text>
+            <text x="128" y="200" font-size="10.5" fill="currentColor" opacity="0.65">returning, connected</text>
+
+            <!-- Connect accounts -->
+            <rect x="150" y="37" width="150" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="225" y="65" text-anchor="middle" font-weight="600">Connect cloud</text>
+
+            <line x1="300" y1="60" x2="335" y2="60" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow)"/>
+            <text x="317" y="52" text-anchor="middle" font-size="10">scans</text>
+
+            <!-- Scanning -->
+            <rect x="335" y="37" width="120" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <text x="395" y="65" text-anchor="middle" font-weight="600">Scanning…</text>
+
+            <line x1="455" y1="60" x2="520" y2="60" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="520" y1="60" x2="520" y2="141" stroke="currentColor" stroke-width="1.2"/>
+
+            <!-- returning straight line -->
+            <line x1="300" y1="220" x2="520" y2="220" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="520" y1="220" x2="520" y2="141" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M520,141 l0,0" />
+
+            <!-- Command Center (accent) -->
+            <rect x="520" y="105" width="150" height="72" rx="10" fill="var(--brand-tint)" stroke="var(--brand)" stroke-width="1.6"/>
+            <text x="595" y="136" text-anchor="middle" font-weight="700" fill="var(--brand-ink)">Command Center</text>
+            <text x="595" y="155" text-anchor="middle" font-size="11" fill="var(--brand-ink)" opacity="0.85">risk right now +</text>
+            <text x="595" y="168" text-anchor="middle" font-size="11" fill="var(--brand-ink)" opacity="0.85">Ask CLARA</text>
+
+            <line x1="670" y1="141" x2="710" y2="141" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow)"/>
+
+            <!-- Investigate -->
+            <rect x="710" y="60" width="120" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="770" y="88" text-anchor="middle" font-weight="600">Investigate</text>
+            <line x1="710" y1="141" x2="745" y2="106" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow)"/>
+
+            <!-- Act -->
+            <rect x="710" y="176" width="120" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="770" y="204" text-anchor="middle" font-weight="600">Act</text>
+            <line x1="710" y1="141" x2="745" y2="176" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow)"/>
+
+            <text x="770" y="42" text-anchor="middle" font-size="10.5" opacity="0.65">why is this a risk?</text>
+            <text x="770" y="238" text-anchor="middle" font-size="10.5" opacity="0.65">approve a fix</text>
+
+            <!-- Prove -->
+            <line x1="830" y1="83" x2="875" y2="141" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="830" y1="199" x2="875" y2="141" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow)"/>
+            <rect x="855" y="255" width="0" height="0"/>
+            <text x="900" y="146" font-size="10.5" opacity="0.7" transform="rotate(90 900 146)"></text>
+
+            <rect x="770" y="255" width="150" height="0" opacity="0"/>
+          </g>
+        </svg>
+      </figure>
+      <figcaption>Sign-in branches on whether a cloud account is already connected. First run goes through an explicit connect-and-scan step before anything is shown as fact. Every return trip lands on the Command Center, which is also where the copilot chat lives — from there the analyst either investigates a finding or acts on one already understood.</figcaption>
+    </div>
+  </section>
+
+  <section id="ia">
+    <div class="section-head">
+      <div>
+        <div class="section-num">03 — Information architecture</div>
+        <h2>Navigation follows the journey, not the alphabet</h2>
+      </div>
+    </div>
+    <p class="lede">The previous sidebar was fourteen items with no throughline. This groups every screen under the verb it serves — Investigate, Act, Prove — with the copilot promoted out of the list entirely, since it's the connective tissue between all of them.</p>
+
+    <div class="ia-grid">
+      <div class="ia-col copilot">
+        <div class="head"><div class="label">Always available</div><div class="title">Ask CLARA</div></div>
+        <ul><li><span class="swatch"></span>Persistent chat, reachable from every screen</li></ul>
+      </div>
+      <div class="ia-col">
+        <div class="head"><div class="label">Home</div><div class="title">Command Center</div></div>
+        <ul>
+          <li><span class="swatch"></span>Risk overview</li>
+          <li><span class="swatch"></span>Cloud Providers</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <div class="head"><div class="label">Understand risk</div><div class="title">Investigate</div></div>
+        <ul>
+          <li><span class="swatch"></span>Security Violations</li>
+          <li><span class="swatch"></span>RBAC</li>
+          <li><span class="swatch"></span>Policy Management</li>
+          <li><span class="swatch"></span>Policy Analysis</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <div class="head"><div class="label">Resolve it</div><div class="title">Act</div></div>
+        <ul>
+          <li><span class="swatch"></span>Auto Remediation</li>
+          <li><span class="swatch"></span>Orchestrator (agent activity)</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <div class="head"><div class="label">Show evidence</div><div class="title">Prove</div></div>
+        <ul>
+          <li><span class="swatch"></span>Compliance</li>
+          <li><span class="swatch"></span>Audit Logs</li>
+          <li><span class="swatch"></span>Reports</li>
+        </ul>
+      </div>
+      <div class="ia-col">
+        <div class="head"><div class="label">System</div><div class="title">Settings</div></div>
+        <ul><li><span class="swatch"></span>Account, LLM provider, connection status</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="section-head">
+      <div>
+        <div class="section-num">04 — System architecture</div>
+        <h2>What a request actually touches</h2>
+      </div>
+    </div>
+    <p class="lede">Unchanged from the original scoping — this part of the plan was sound. The frontend never talks to a cloud provider directly; everything is normalized by the connector layer before an agent sees it, so agents stay provider-agnostic and the LLM never becomes the source of a security finding.</p>
+
+    <div class="diagram-frame">
+      <figure>
+        <svg viewBox="0 0 920 220" role="img" aria-label="Architecture diagram: the React frontend sends a request to the FastAPI orchestrator, which routes to specialized agents (Threat, RBAC, Policy, Compliance, Remediation, Report). Agents read from a connector layer that normalizes AWS live-or-demo data and Azure demo data into one schema. The orchestrator also calls an optional LLM only for phrasing, never for the finding itself, and results flow back up to the frontend.">
+          <defs>
+            <marker id="bp-arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="Inter, sans-serif" font-size="12" fill="currentColor">
+
+            <rect x="10" y="87" width="120" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="70" y="115" text-anchor="middle" font-weight="600">React frontend</text>
+
+            <line x1="130" y1="110" x2="175" y2="110" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow2)"/>
+            <text x="152" y="102" text-anchor="middle" font-size="9.5" opacity="0.65">chat / action</text>
+
+            <rect x="175" y="80" width="150" height="60" rx="9" fill="var(--brand-tint)" stroke="var(--brand)" stroke-width="1.6"/>
+            <text x="250" y="106" text-anchor="middle" font-weight="700" fill="var(--brand-ink)">Orchestrator</text>
+            <text x="250" y="122" text-anchor="middle" font-size="10.5" fill="var(--brand-ink)" opacity="0.85">FastAPI</text>
+
+            <line x1="325" y1="110" x2="365" y2="42" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow2)"/>
+            <line x1="325" y1="110" x2="365" y2="178" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow2)"/>
+            <text x="333" y="70" font-size="9.5" opacity="0.65">routes</text>
+
+            <rect x="365" y="18" width="230" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="480" y="38" text-anchor="middle" font-weight="600" font-size="11.5">Threat · RBAC · Policy</text>
+            <text x="480" y="54" text-anchor="middle" font-size="10.5" opacity="0.7">Compliance · Remediation · Report</text>
+
+            <rect x="365" y="155" width="230" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="480" y="175" text-anchor="middle" font-weight="600" font-size="11.5">LLM (optional)</text>
+            <text x="480" y="190" text-anchor="middle" font-size="10" opacity="0.7">phrasing only — never the finding</text>
+
+            <line x1="595" y1="42" x2="635" y2="60" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow2)"/>
+            <text x="620" y="46" font-size="9.5" opacity="0.65">reads</text>
+
+            <rect x="635" y="60" width="145" height="60" rx="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="707" y="86" text-anchor="middle" font-weight="600" font-size="11.5">Connector layer</text>
+            <text x="707" y="102" text-anchor="middle" font-size="10" opacity="0.7">common schema</text>
+
+            <line x1="780" y1="80" x2="820" y2="55" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow2)"/>
+            <line x1="780" y1="100" x2="820" y2="125" stroke="currentColor" stroke-width="1.2" marker-end="url(#bp-arrow2)"/>
+
+            <rect x="820" y="30" width="90" height="40" rx="7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="865" y="54" text-anchor="middle" font-size="11" font-weight="600">AWS</text>
+            <text x="865" y="14" text-anchor="middle" font-size="9.5" opacity="0.65">live or demo</text>
+
+            <rect x="820" y="105" width="90" height="40" rx="7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <text x="865" y="129" text-anchor="middle" font-size="11" font-weight="600">Azure</text>
+            <text x="865" y="160" text-anchor="middle" font-size="9.5" opacity="0.65">demo only</text>
+
+          </g>
+        </svg>
+      </figure>
+      <figcaption>The orchestrator routes each request to one or more of the six agents; agents only ever see normalized data from the connector layer, never a raw AWS or Azure API response. The LLM is wired in as an optional phrasing layer — CLARA works with it disabled, since <code class="mono">LLM_PROVIDER=none</code> falls back to rule-based agent output only.</figcaption>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="section-head">
+      <div>
+        <div class="section-num">05 — Build sequence</div>
+        <h2>Ten phases, in order</h2>
+      </div>
+    </div>
+    <p class="lede">Replaces the previous phase list. Frontend phases now follow the journey above instead of an alphabetical page list; nothing here ships until the phase before it is reviewed and approved.</p>
+
+    <div class="phase-list">
+      <div class="phase">
+        <div class="n mono">00</div>
+        <div class="body">
+          <div class="t">Re-plan the product</div>
+          <div class="d">This document — journey, IA, architecture, sequence — reviewed and agreed before any UI is rebuilt.</div>
+          <div class="track">Planning</div>
+        </div>
+        <div class="pill next">In review</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">01</div>
+        <div class="body">
+          <div class="t">Design system</div>
+          <div class="d">Palette, type, motion primitives — carried forward from the prior pass since the visual language wasn't the complaint.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill done">Reusable</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">02</div>
+        <div class="body">
+          <div class="t">Onboarding: sign-in → connect cloud → scan</div>
+          <div class="d">The missing first step. No dashboard shows data that wasn't "discovered" by a connect-and-scan flow first.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">03</div>
+        <div class="body">
+          <div class="t">Command Center</div>
+          <div class="d">The new home screen: risk-right-now summary + Ask CLARA entry point, replacing the generic KPI-grid dashboard.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">04</div>
+        <div class="body">
+          <div class="t">Investigate</div>
+          <div class="d">Security Violations, RBAC, Policy Management, Policy Analysis — reworked to feel like drill-downs from Command Center, not standalone pages.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">05</div>
+        <div class="body">
+          <div class="t">Act</div>
+          <div class="d">Auto Remediation and the Orchestrator view, framed as the decision layer that follows investigation.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">06</div>
+        <div class="body">
+          <div class="t">Prove</div>
+          <div class="d">Compliance, Audit Logs, Reports — the evidence layer, deliberately a calmer visual mode than the triage screens.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">07</div>
+        <div class="body">
+          <div class="t">Copilot chat, promoted</div>
+          <div class="d">Persistent Ask CLARA surface reachable from anywhere, not a buried nav item — the differentiator gets a real home.</div>
+          <div class="track">Frontend</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">08</div>
+        <div class="body">
+          <div class="t">Backend integration</div>
+          <div class="d">Swap mock data for the FastAPI backend that already exists — auth, agents, orchestrator, all six endpoints groups.</div>
+          <div class="track">Integration</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+      <div class="phase">
+        <div class="n mono">09</div>
+        <div class="body">
+          <div class="t">Deployment</div>
+          <div class="d">Frontend to Vercel/Netlify, backend to a hosted server, Postgres provisioned, HTTPS.</div>
+          <div class="track">Integration</div>
+        </div>
+        <div class="pill todo">Not started</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tokens">
+    <div class="section-head">
+      <div>
+        <div class="section-num">06 — Visual identity, carried forward</div>
+        <h2>What stays from the last pass</h2>
+      </div>
+    </div>
+    <p class="lede">The palette and type system weren't the problem — the flow was. These tokens carry forward unchanged into the rebuilt screens.</p>
+
+    <div class="tok-grid">
+      <div class="tok-block">
+        <div class="label">Brand + semantic color</div>
+        <div class="swatch-row">
+          <div class="swatch-chip"><div class="sq" style="background:var(--brand)"></div>brand</div>
+          <div class="swatch-chip"><div class="sq" style="background:var(--good)"></div>good</div>
+          <div class="swatch-chip"><div class="sq" style="background:var(--warning)"></div>warning</div>
+          <div class="swatch-chip"><div class="sq" style="background:var(--serious)"></div>serious</div>
+          <div class="swatch-chip"><div class="sq" style="background:var(--critical)"></div>critical</div>
+          <div class="swatch-chip"><div class="sq" style="background:var(--nav-bg)"></div>nav</div>
+        </div>
+      </div>
+      <div class="tok-block">
+        <div class="label">Type</div>
+        <div class="type-sample">
+          <div class="disp">Space Grotesk — headings</div>
+          <div class="body-s">Inter — body and UI text, sentence case.</div>
+          <div class="mono-s">IBM Plex Mono — data, actions, resource IDs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <span>CLARA blueprint · living document, supersedes the flat 14-page plan</span>
+  <span>Next: sign off on the journey above, then Phase 00 → 02 begins</span>
+</footer>

@@ -1,0 +1,241 @@
+{
+  "aws": {
+    "resources": [
+      {
+        "resource_type": "s3_bucket",
+        "resource_id": "clara-public-logs-bucket",
+        "public_exposure": true,
+        "encrypted": false,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "s3_bucket",
+        "resource_id": "clara-app-assets",
+        "public_exposure": false,
+        "encrypted": true,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "security_group",
+        "resource_id": "sg-0a1b2c3d (default)",
+        "public_exposure": true,
+        "open_ports": [
+          22,
+          3389
+        ],
+        "encrypted": null
+      },
+      {
+        "resource_type": "rds_instance",
+        "resource_id": "clara-prod-db",
+        "public_exposure": false,
+        "encrypted": false,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "ebs_volume",
+        "resource_id": "vol-0c9f8e7d",
+        "public_exposure": false,
+        "encrypted": true
+      }
+    ],
+    "identities": [
+      {
+        "entity_type": "user",
+        "entity_name": "svc-deploy-bot",
+        "permissions": [
+          "*:*"
+        ],
+        "last_used_days_ago": 2,
+        "mfa_enabled": false
+      },
+      {
+        "entity_type": "user",
+        "entity_name": "jane.doe",
+        "permissions": [
+          "s3:GetObject",
+          "s3:ListBucket"
+        ],
+        "last_used_days_ago": 1,
+        "mfa_enabled": true
+      },
+      {
+        "entity_type": "role",
+        "entity_name": "legacy-admin-role",
+        "permissions": [
+          "iam:*",
+          "ec2:*",
+          "s3:*"
+        ],
+        "last_used_days_ago": 190,
+        "mfa_enabled": null
+      },
+      {
+        "entity_type": "user",
+        "entity_name": "contractor-temp",
+        "permissions": [
+          "ec2:*"
+        ],
+        "last_used_days_ago": 120,
+        "mfa_enabled": false
+      }
+    ]
+  },
+  "azure": {
+    "resources": [
+      {
+        "resource_type": "storage_account",
+        "resource_id": "claraprodstorage",
+        "public_exposure": true,
+        "encrypted": true,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "nsg",
+        "resource_id": "clara-default-nsg",
+        "public_exposure": true,
+        "open_ports": [
+          3389
+        ],
+        "encrypted": null
+      },
+      {
+        "resource_type": "key_vault",
+        "resource_id": "clara-kv-prod",
+        "public_exposure": false,
+        "encrypted": true
+      },
+      {
+        "resource_type": "sql_database",
+        "resource_id": "clara-sql-db",
+        "public_exposure": false,
+        "encrypted": false
+      }
+    ],
+    "identities": [
+      {
+        "entity_type": "service_principal",
+        "entity_name": "clara-ci-sp",
+        "permissions": [
+          "Owner"
+        ],
+        "last_used_days_ago": 5,
+        "mfa_enabled": null
+      },
+      {
+        "entity_type": "user",
+        "entity_name": "priya.sharma@clara.demo",
+        "permissions": [
+          "Reader",
+          "Storage Blob Data Reader"
+        ],
+        "last_used_days_ago": 1,
+        "mfa_enabled": true
+      },
+      {
+        "entity_type": "role",
+        "entity_name": "Contributor (subscription scope)",
+        "permissions": [
+          "Contributor"
+        ],
+        "last_used_days_ago": 210,
+        "mfa_enabled": null
+      }
+    ]
+  },
+  "gcp": {
+    "resources": [
+      {
+        "resource_type": "gcs_bucket",
+        "resource_id": "clara-public-reports",
+        "public_exposure": true,
+        "encrypted": true,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "gcs_bucket",
+        "resource_id": "clara-ml-datasets",
+        "public_exposure": false,
+        "encrypted": true,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "gcp_firewall",
+        "resource_id": "default-allow-ssh-rdp",
+        "public_exposure": true,
+        "open_ports": [
+          22,
+          3389
+        ],
+        "encrypted": null
+      },
+      {
+        "resource_type": "cloud_sql_instance",
+        "resource_id": "clara-analytics-sql",
+        "public_exposure": true,
+        "encrypted": true,
+        "tags": {
+          "env": "prod"
+        }
+      },
+      {
+        "resource_type": "compute_disk",
+        "resource_id": "clara-web-disk-1",
+        "public_exposure": false,
+        "encrypted": true
+      }
+    ],
+    "identities": [
+      {
+        "entity_type": "service_account",
+        "entity_name": "clara-ci@clara-prod-project.iam.gserviceaccount.com",
+        "permissions": [
+          "roles/owner"
+        ],
+        "last_used_days_ago": 3,
+        "mfa_enabled": null
+      },
+      {
+        "entity_type": "user",
+        "entity_name": "arjun.rao@clara.demo",
+        "permissions": [
+          "roles/viewer",
+          "roles/storage.objectViewer"
+        ],
+        "last_used_days_ago": 1,
+        "mfa_enabled": true
+      },
+      {
+        "entity_type": "user",
+        "entity_name": "ext-auditor@clara.demo",
+        "permissions": [
+          "roles/editor"
+        ],
+        "last_used_days_ago": 150,
+        "mfa_enabled": false
+      },
+      {
+        "entity_type": "service_account",
+        "entity_name": "legacy-etl@clara-prod-project.iam.gserviceaccount.com",
+        "permissions": [
+          "roles/storage.admin",
+          "roles/cloudsql.admin"
+        ],
+        "last_used_days_ago": 200,
+        "mfa_enabled": null
+      }
+    ]
+  }
+}

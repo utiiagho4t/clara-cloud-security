@@ -1,0 +1,490 @@
+<title>CLARA Team Plan</title>
+<style>
+  :root {
+    --surface: #fcfcfb;
+    --page: #f9f9f7;
+    --surface-raised: #ffffff;
+    --ink: #0b0b0b;
+    --ink-secondary: #52514e;
+    --ink-muted: #898781;
+    --hairline: #e1e0d9;
+    --brand: #2a78d6;
+    --brand-ink: #184f95;
+    --brand-tint: #eaf2fc;
+    --nav-bg: #0b0f1a;
+    --nav-ink: #e7e9ee;
+    --nav-ink-muted: #8892a6;
+    --good: #0ca30c;
+    --warning: #b8790a;
+    --serious: #c8592f;
+    --critical: #b23030;
+    --critical-tint: #fbeaea;
+    --good-tint: #e9f7e9;
+    --warning-tint: #fdf3e3;
+    --serious-tint: #fbece5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: #101319;
+      --page: #0a0c10;
+      --surface-raised: #161a22;
+      --ink: #f1f1ef;
+      --ink-secondary: #b7b6b0;
+      --ink-muted: #82817c;
+      --hairline: #262a33;
+      --brand: #5b9ce6;
+      --brand-ink: #a9cdf3;
+      --brand-tint: #16223a;
+      --nav-bg: #05070c;
+      --nav-ink: #e7e9ee;
+      --nav-ink-muted: #6f7890;
+      --good: #3fc23f;
+      --warning: #e6ab3d;
+      --serious: #e88a63;
+      --critical: #e2685f;
+      --critical-tint: #2c1616;
+      --good-tint: #10240f;
+      --warning-tint: #2a2011;
+      --serious-tint: #2a1b12;
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface: #101319;
+    --page: #0a0c10;
+    --surface-raised: #161a22;
+    --ink: #f1f1ef;
+    --ink-secondary: #b7b6b0;
+    --ink-muted: #82817c;
+    --hairline: #262a33;
+    --brand: #5b9ce6;
+    --brand-ink: #a9cdf3;
+    --brand-tint: #16223a;
+    --nav-bg: #05070c;
+    --nav-ink: #e7e9ee;
+    --nav-ink-muted: #6f7890;
+    --good: #3fc23f;
+    --warning: #e6ab3d;
+    --serious: #e88a63;
+    --critical: #e2685f;
+    --critical-tint: #2c1616;
+    --good-tint: #10240f;
+    --warning-tint: #2a2011;
+    --serious-tint: #2a1b12;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  .display { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, "SF Mono", monospace; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  a { color: var(--brand-ink); }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px 40px; }
+
+  header.hero { background: var(--nav-bg); color: var(--nav-ink); padding: 56px 28px 44px; }
+  header.hero .inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nav-ink-muted); font-weight: 600; }
+  header.hero h1 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.02em; margin-top: 10px; }
+  header.hero .tagline { color: var(--nav-ink-muted); font-size: 1.02rem; margin-top: 12px; max-width: 640px; }
+  .status-row { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgba(231,233,238,0.16); border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; color: var(--nav-ink-muted);
+  }
+  .status-chip b { color: var(--nav-ink); font-weight: 600; }
+
+  section { padding: 54px 0; border-bottom: 1px solid var(--hairline); }
+  section:last-child { border-bottom: none; }
+  .section-num { font-size: 12px; color: var(--ink-muted); font-weight: 600; letter-spacing: 0.06em; }
+  h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 4px; margin-bottom: 14px; }
+  h3 { font-size: 1rem; font-weight: 600; margin-top: 34px; margin-bottom: 10px; }
+  .lede { color: var(--ink-secondary); font-size: 0.98rem; max-width: 64ch; }
+  p { margin: 0 0 12px; }
+
+  figure { margin: 28px 0 0; }
+  figure svg { max-width: 100%; height: auto; display: block; }
+  figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-muted); max-width: 64ch; }
+  .diagram-frame { border: 1px solid var(--hairline); background: var(--surface-raised); border-radius: 14px; padding: 24px; overflow-x: auto; }
+
+  /* Role cards */
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 26px; }
+  .role {
+    border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-raised);
+    padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .role .tag {
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--brand-ink); background: var(--brand-tint);
+    align-self: flex-start; padding: 3px 8px; border-radius: 5px; font-weight: 500;
+  }
+  .role .name { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; font-weight: 600; }
+  .role .what { font-size: 13.5px; color: var(--ink-secondary); }
+  .role ul { margin: 4px 0 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+  .role li { font-size: 13px; color: var(--ink-secondary); }
+  .role .owns {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hairline);
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-muted); line-height: 1.7;
+  }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface-raised); margin-top: 22px; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th, td { text-align: left; padding: 13px 16px; vertical-align: top; border-bottom: 1px solid var(--hairline); font-size: 13px; }
+  thead th {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted);
+    font-weight: 700; background: var(--page); border-bottom: 1px solid var(--hairline);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.sprint { width: 190px; }
+  td.sprint .s { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 13.5px; color: var(--ink); }
+  td.sprint .w { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  td.sprint .goal { font-size: 12px; color: var(--ink-secondary); margin-top: 7px; }
+  td .who { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700; margin-bottom: 4px; }
+  .all-hands td { background: var(--brand-tint); }
+  .all-hands td.sprint .s, .all-hands td .who { color: var(--brand-ink); }
+  .all-hands td { color: var(--brand-ink); }
+
+  /* Rituals */
+  .rituals { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 20px; }
+  .ritual { border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface-raised); padding: 15px 16px; }
+  .ritual .when { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--brand-ink); font-weight: 700; }
+  .ritual .title { font-size: 14px; font-weight: 600; margin-top: 5px; }
+  .ritual .desc { font-size: 12.5px; color: var(--ink-secondary); margin-top: 5px; }
+
+  .rules { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+  .rules li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--hairline); font-size: 13.5px; color: var(--ink-secondary); }
+  .rules li:last-child { border-bottom: none; }
+  .rules li .n { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-muted); padding-top: 2px; }
+  .rules li b { color: var(--ink); font-weight: 600; }
+
+  .risk td .sev { font-weight: 600; }
+  .sev.high { color: var(--critical); }
+  .sev.med { color: var(--serious); }
+  .sev.low { color: var(--warning); }
+
+  .callout {
+    border-left: 3px solid var(--brand); background: var(--brand-tint);
+    padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 24px;
+    font-size: 13.5px; color: var(--brand-ink);
+  }
+
+  footer.foot {
+    max-width: 980px; margin: 0 auto; padding: 28px 28px 60px; color: var(--ink-muted); font-size: 12.5px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--hairline);
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<header class="hero">
+  <div class="inner">
+    <div class="eyebrow">Team plan · companion to the CLARA blueprint</div>
+    <h1 class="display">Three people, one CLARA</h1>
+    <p class="tagline">How the build splits across a team of three so all three of you are writing code in the same week instead of queueing behind each other — plus the sprint sequence, the rules that keep <span class="mono">main</span> healthy, and the seams where things usually go wrong.</p>
+    <div class="status-row">
+      <span class="status-chip">Team size: <b>3</b></span>
+      <span class="status-chip">Assumed runway: <b>10 weeks</b></span>
+      <span class="status-chip">Cadence: <b>2-week sprints</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="split">
+    <div class="section-num">01 — How the work splits</div>
+    <h2>Three tracks, joined by two contracts</h2>
+    <p class="lede">The obvious split — "one does frontend, one does backend, one does cloud" — fails the moment the frontend needs an endpoint that doesn't exist yet. The fix isn't a different split; it's making each hand-off a <em>written contract</em> agreed in week one, so each track can build against a stable promise instead of against someone else's unfinished code.</p>
+
+    <div class="diagram-frame">
+      <figure>
+        <svg viewBox="0 0 880 372" role="img" aria-label="Three stacked lanes: M1 Surface (React app), M2 Brain (orchestrator and agents), M3 Plumbing (connectors, auth, database, deployment). Between the Surface and Brain lanes runs a contract seam labelled REST response shapes; between the Brain and Plumbing lanes runs a contract seam labelled Connector protocol. Two-way arrows cross each seam, showing that each lane depends on the contract rather than on the other lane's code.">
+          <defs>
+            <marker id="tp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g font-family="Inter, sans-serif" fill="currentColor">
+
+            <!-- Lane 1 -->
+            <rect x="18" y="16" width="844" height="76" rx="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="40" y="46" font-size="14" font-weight="700">M1 · Surface</text>
+            <text x="40" y="68" font-size="12" opacity="0.72">React app shell · Command Center · Investigate · Act · Prove · Ask CLARA UI</text>
+            <text x="842" y="46" font-size="11" text-anchor="end" opacity="0.6">builds against mock data until Sprint 4</text>
+
+            <!-- Seam A -->
+            <g stroke="var(--brand)">
+              <line x1="18" y1="128" x2="252" y2="128" stroke-width="1.3" stroke-dasharray="5 4"/>
+              <line x1="628" y1="128" x2="862" y2="128" stroke-width="1.3" stroke-dasharray="5 4"/>
+            </g>
+            <text x="440" y="125" font-size="12" text-anchor="middle" fill="var(--brand-ink)" font-weight="600">contract 1 — REST response shapes</text>
+            <text x="440" y="141" font-size="10.5" text-anchor="middle" fill="var(--brand-ink)" opacity="0.8">frozen in Sprint 0 · changed only by a PR all three approve</text>
+            <g stroke="currentColor" stroke-width="1.2">
+              <line x1="150" y1="98" x2="150" y2="158" marker-start="url(#tp-arrow)" marker-end="url(#tp-arrow)"/>
+              <line x1="730" y1="98" x2="730" y2="158" marker-start="url(#tp-arrow)" marker-end="url(#tp-arrow)"/>
+            </g>
+
+            <!-- Lane 2 -->
+            <rect x="18" y="164" width="844" height="76" rx="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="40" y="194" font-size="14" font-weight="700">M2 · Brain</text>
+            <text x="40" y="216" font-size="12" opacity="0.72">Orchestrator · the six agents · risk scoring · compliance scoring · LLM phrasing layer</text>
+            <text x="842" y="194" font-size="11" text-anchor="end" opacity="0.6">never talks to a cloud SDK directly</text>
+
+            <!-- Seam B -->
+            <g stroke="var(--brand)">
+              <line x1="18" y1="276" x2="240" y2="276" stroke-width="1.3" stroke-dasharray="5 4"/>
+              <line x1="640" y1="276" x2="862" y2="276" stroke-width="1.3" stroke-dasharray="5 4"/>
+            </g>
+            <text x="440" y="273" font-size="12" text-anchor="middle" fill="var(--brand-ink)" font-weight="600">contract 2 — the Connector protocol</text>
+            <text x="440" y="289" font-size="10.5" text-anchor="middle" fill="var(--brand-ink)" opacity="0.8">demo and live implementations satisfy the same interface</text>
+            <g stroke="currentColor" stroke-width="1.2">
+              <line x1="150" y1="246" x2="150" y2="306" marker-start="url(#tp-arrow)" marker-end="url(#tp-arrow)"/>
+              <line x1="730" y1="246" x2="730" y2="306" marker-start="url(#tp-arrow)" marker-end="url(#tp-arrow)"/>
+            </g>
+
+            <!-- Lane 3 -->
+            <rect x="18" y="312" width="844" height="76" rx="11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="40" y="342" font-size="14" font-weight="700">M3 · Plumbing</text>
+            <text x="40" y="364" font-size="12" opacity="0.72">AWS + Azure connectors · auth &amp; DB · remediation execution · audit log · CI/CD · deploy</text>
+          </g>
+        </svg>
+      </figure>
+      <figcaption>Every hand-off between members is a written contract rather than a shared file. That's what lets all three tracks move in the same week — and it means a late endpoint blocks nobody, because the shape of its answer was agreed before it was written.</figcaption>
+    </div>
+
+    <div class="roles">
+      <div class="role">
+        <span class="tag">M1 · Surface</span>
+        <div class="name">Product &amp; frontend</div>
+        <div class="what">Owns everything the user sees, and owns the judgement call on whether a screen actually answers "is anything on fire right now".</div>
+        <ul>
+          <li>Design system and shared components</li>
+          <li>Sign-in, Connect-cloud, Command Center</li>
+          <li>Investigate, Act, Prove screens</li>
+          <li>Ask CLARA chat surface</li>
+          <li>Empty, loading and error states</li>
+        </ul>
+        <div class="owns">frontend/**<br>seed/demo-tenant.json (shared)</div>
+      </div>
+      <div class="role">
+        <span class="tag">M2 · Brain</span>
+        <div class="name">Agents &amp; orchestration</div>
+        <div class="what">Owns the reasoning: what counts as a finding, how severe it is, and how a question in English becomes the right agent call.</div>
+        <ul>
+          <li>Orchestrator and agent routing</li>
+          <li>All six analysis agents</li>
+          <li>AWS ↔ Azure policy mapping table</li>
+          <li>Risk and compliance scoring</li>
+          <li>LLM phrasing layer (phrasing only — never the finding itself)</li>
+        </ul>
+        <div class="owns">backend/app/agents/**<br>backend/app/orchestrator.py<br>backend/app/llm_service.py</div>
+      </div>
+      <div class="role">
+        <span class="tag">M3 · Plumbing</span>
+        <div class="name">Platform &amp; cloud</div>
+        <div class="what">Owns everything the other two stand on: real cloud data in, safe actions out, and the fact that it runs anywhere.</div>
+        <ul>
+          <li>AWS connector (read-only, live) and Azure connector (demo)</li>
+          <li>Auth, JWT, users, DB models and migrations</li>
+          <li>Remediation execution + audit log</li>
+          <li>Demo tenant seed data</li>
+          <li>CI, Docker, deployment</li>
+        </ul>
+        <div class="owns">backend/app/connectors/**<br>backend/app/models.py, routers/auth.py<br>.github/workflows/**, docker/**</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Second pair of eyes, rotated.</b> M1 reviews M3's PRs, M2 reviews M1's, M3 reviews M2's. Everyone therefore reads code in an area they don't own — so no single person is the only one who understands any part of CLARA when demo day arrives.
+    </div>
+  </section>
+
+  <section id="sprints">
+    <div class="section-num">02 — Sprint plan</div>
+    <h2>Ten weeks, six sprints, one vertical slice by week three</h2>
+    <p class="lede">The sequence is deliberately not "backend first, then frontend". Sprint 1 pushes one thin slice all the way through — sign in, connect a demo account, see one real finding produced by one real agent — so the seams are proven in week three rather than discovered broken in week nine.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Sprint</th>
+            <th>M1 · Surface</th>
+            <th>M2 · Brain</th>
+            <th>M3 · Plumbing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="all-hands">
+            <td class="sprint">
+              <div class="s">S0 · Foundations</div>
+              <div class="w">Week 1</div>
+              <div class="goal">Goal: an empty stack that runs for all three of you with one command.</div>
+            </td>
+            <td colspan="3">
+              <div class="who">All three, together</div>
+              Repo and branch rules · CI skeleton · <b>write both contracts</b> (REST response shapes + Connector protocol) · agree the demo tenant story · <span class="mono">docker compose up</span> works on all three machines. Nothing else ships this week, and that's fine.
+            </td>
+          </tr>
+          <tr>
+            <td class="sprint">
+              <div class="s">S1 · Thin slice</div>
+              <div class="w">Weeks 2–3</div>
+              <div class="goal">Goal: log in → connect a demo account → see one real finding.</div>
+            </td>
+            <td><div class="who">M1</div>App shell, sign-in, Connect-cloud, Command Center — all on mock data typed from contract 1.</td>
+            <td><div class="who">M2</div>Orchestrator skeleton plus <em>one</em> real agent (policy), returning contract-shaped findings.</td>
+            <td><div class="who">M3</div>Auth + DB + demo connectors for AWS and Azure behind contract 2.</td>
+          </tr>
+          <tr>
+            <td class="sprint">
+              <div class="s">S2 · Depth</div>
+              <div class="w">Weeks 4–5</div>
+              <div class="goal">Goal: real analysis behind the screens that exist.</div>
+            </td>
+            <td><div class="who">M1</div>Investigate: finding detail, cross-cloud policy diff, RBAC blast radius.</td>
+            <td><div class="who">M2</div>The remaining five agents, risk scoring, compliance scoring.</td>
+            <td><div class="who">M3</div>Live read-only AWS connector; remediation planner; audit log schema.</td>
+          </tr>
+          <tr>
+            <td class="sprint">
+              <div class="s">S3 · Act &amp; Prove</div>
+              <div class="w">Weeks 6–7</div>
+              <div class="goal">Goal: the loop closes — a finding can be acted on and evidenced.</div>
+            </td>
+            <td><div class="who">M1</div>Act queue with approve/simulate; Prove screens (audit trail, compliance history).</td>
+            <td><div class="who">M2</div>Ask CLARA routing; LLM phrasing layer over deterministic findings.</td>
+            <td><div class="who">M3</div>Simulated remediation execution; audit writes; app-level roles.</td>
+          </tr>
+          <tr class="all-hands">
+            <td class="sprint">
+              <div class="s">S4 · Integration</div>
+              <div class="w">Weeks 8–9</div>
+              <div class="goal">Goal: it's one product, not three projects.</div>
+            </td>
+            <td colspan="3">
+              <div class="who">All three, together</div>
+              Flip the frontend off mock data onto the live API · bug bash across every screen · empty / loading / error states everywhere · seed a demo tenant whose numbers actually tell a story · performance pass. Expect this to be the hardest fortnight; it's budgeted as two weeks for a reason.
+            </td>
+          </tr>
+          <tr>
+            <td class="sprint">
+              <div class="s">S5 · Ship</div>
+              <div class="w">Week 10</div>
+              <div class="goal">Goal: deployed, and demoable without luck.</div>
+            </td>
+            <td><div class="who">M1</div>Demo script and final polish pass.</td>
+            <td><div class="who">M2</div>Write-up: architecture, agent design, evaluation.</td>
+            <td><div class="who">M3</div>Deploy, environment config, uptime check.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="lede" style="margin-top:18px">These map onto the blueprint's phases: S0–S1 cover phases 00–02, S2–S3 cover 03–07, S4 is phase 08 (backend integration) and S5 is phase 09 (deployment). If your runway is shorter than ten weeks, cut scope inside S2 and S3 — never cut S0 or S4.</p>
+  </section>
+
+  <section id="working">
+    <div class="section-num">03 — How you work together</div>
+    <h2>Rituals and rules</h2>
+    <p class="lede">Three people is small enough that heavy process is a tax, and large enough that no process means merge conflicts and duplicated work. This is roughly the minimum that holds.</p>
+
+    <div class="rituals">
+      <div class="ritual">
+        <div class="when">Daily · 5 min · async</div>
+        <div class="title">Three-line standup</div>
+        <div class="desc">Posted in the group chat: what I finished, what I'm on, what's blocking me. No meeting.</div>
+      </div>
+      <div class="ritual">
+        <div class="when">Weekly · 45 min · live</div>
+        <div class="title">Demo sync</div>
+        <div class="desc">Each person <em>shows</em> something running. Not a status report — a screen share. Things that can't be shown aren't done.</div>
+      </div>
+      <div class="ritual">
+        <div class="when">Every Friday · noon</div>
+        <div class="title">Integration checkpoint</div>
+        <div class="desc">Everything mergeable is on <span class="mono">main</span> by noon, then run the whole stack together and click through it.</div>
+      </div>
+      <div class="ritual">
+        <div class="when">End of each sprint</div>
+        <div class="title">Twenty-minute retro</div>
+        <div class="desc">One thing to keep, one to change. Write the change down — otherwise it doesn't happen.</div>
+      </div>
+    </div>
+
+    <h3>Rules for the repo</h3>
+    <ol class="rules">
+      <li><span class="n">01</span><span><b>One repo, protected <span class="mono">main</span>.</b> Nobody pushes to <span class="mono">main</span> directly, including whoever set it up.</span></li>
+      <li><span class="n">02</span><span><b>Short branches, named by area.</b> <span class="mono">feat/surface/command-center</span>, <span class="mono">fix/plumbing/azure-auth</span>. If a branch lives longer than three days it's too big — split it.</span></li>
+      <li><span class="n">03</span><span><b>Every PR needs one approval</b> from your designated reviewer, and green CI. Reviews within a day; a stale PR blocks a teammate.</span></li>
+      <li><span class="n">04</span><span><b>Contracts change by consensus.</b> A PR touching the REST shapes or the Connector protocol needs all three approvals, because it moves the ground under someone else.</span></li>
+      <li><span class="n">05</span><span><b>Shared demo data lives in the repo.</b> <span class="mono">seed/</span> is committed, so all three of you see identical numbers. This single rule kills most "works on my machine" arguments in a project like this.</span></li>
+      <li><span class="n">06</span><span><b>Append-only <span class="mono">DECISIONS.md</span>.</b> One line and a date per decision made. It stops the same argument happening twice in week seven.</span></li>
+      <li><span class="n">07</span><span><b>No credentials in the repo, ever.</b> AWS keys go in each person's local <span class="mono">.env</span>; CI uses repository secrets. <span class="mono">.env</span> is in <span class="mono">.gitignore</span> from commit one.</span></li>
+    </ol>
+
+    <h3>Definition of done</h3>
+    <p class="lede">A task isn't done when the code works on your machine. It's done when: it's merged to <span class="mono">main</span>; it runs against the shared demo tenant; it has an empty state and an error state; and at least one other person has clicked through it. Anything short of that comes back to bite during S4.</p>
+  </section>
+
+  <section id="risks">
+    <div class="section-num">04 — Risks</div>
+    <h2>What usually goes wrong, and the countermeasure</h2>
+
+    <div class="table-scroll">
+      <table class="risk">
+        <thead>
+          <tr><th>Risk</th><th>Severity</th><th>Countermeasure</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frontend and backend drift apart, and integration in S4 turns into a rewrite.</td>
+            <td><span class="sev high">High</span></td>
+            <td>Contract 1 is frozen in S0 and the thin slice in S1 proves it end-to-end. The frontend's mock data is typed from the same shapes, so drift becomes a type error rather than a demo-day surprise.</td>
+          </tr>
+          <tr>
+            <td>One member is blocked waiting on real AWS or Azure credentials.</td>
+            <td><span class="sev high">High</span></td>
+            <td>Demo connectors satisfying contract 2 exist from S1. Live AWS is an upgrade in S2, never a prerequisite. Azure stays demo-only by design.</td>
+          </tr>
+          <tr>
+            <td>Scope creep — the old flat fourteen-page sidebar sneaks back in.</td>
+            <td><span class="sev med">Medium</span></td>
+            <td>The blueprint's information architecture is the scope. A new screen needs a line in <span class="mono">DECISIONS.md</span> saying which of the five surfaces it belongs to, or it doesn't get built.</td>
+          </tr>
+          <tr>
+            <td>Two people editing the same file and fighting merges.</td>
+            <td><span class="sev med">Medium</span></td>
+            <td>The ownership map makes overlap rare. Where it's unavoidable, call it at standup and split by file before either of you starts.</td>
+          </tr>
+          <tr>
+            <td>A member falls behind or drops out mid-project.</td>
+            <td><span class="sev med">Medium</span></td>
+            <td>Rotated reviews mean someone else has read every area. The thin slice in S1 also means a reduced CLARA still demos end-to-end even if later depth is cut.</td>
+          </tr>
+          <tr>
+            <td>The demo fails live because the data is thin or the deploy is fresh.</td>
+            <td><span class="sev low">Low</span></td>
+            <td>Deploy in S5's first days, not its last. Dry-run the full demo twice against the deployed instance, on someone else's laptop.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <span>CLARA team plan · companion to the product blueprint</span>
+  <span>Next: assign M1 / M2 / M3, then run Sprint 0</span>
+</footer>

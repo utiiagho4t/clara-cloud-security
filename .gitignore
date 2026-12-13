@@ -1,0 +1,28 @@
+# Never commit anything that could carry a credential.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# GCP credential files live here, mounted read-only into the API container.
+secrets/
+
+# Local state
+*.db
+*.sqlite3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Build output
+node_modules/
+dist/
+dist-preview/
+.vite/
+
+# Working files
+shots/
+*.log
+.DS_Store
